@@ -7,6 +7,21 @@ weight: 100
 
 ## Current Version
 
+### 1.52.2 (1.52.2-4c2e03d0) - Nov 26th, 2026
+
+{{< hint warning >}}
+- This release requires a Registry version of 1.48.0 or higher.
+- We've also updated the required ETCD version to 3.5.35.
+{{< /hint >}}
+
+- [Download](https://veertu.com/download-anka-build/)
+- **Security:** Upgraded dependencies to patch various security vulnerabilities | GO-2026-6278, GO-2026-6974, GO-2026-6975
+- (Required ETCD Version: >= 3.5.36) **NEW**
+
+---
+
+## Previous Versions
+
 ### 1.52.1 (1.52.1-72c29153) - Nov 17th, 2026
 
 {{< hint warning >}}
@@ -18,10 +33,6 @@ weight: 100
 - **Bug Fix:** Node remains Updating after successful agent upgrade due to stale state across ETCD transaction retries
 - **Improvement:** Upgraded dependencies to patch various security vulnerabilities
 - (Required ETCD Version: >= 3.5.35)
-
----
-
-## Previous Versions
 
 ### 1.52.0 (1.52.0-36aa9fba) - Oct 27th, 2026
 
