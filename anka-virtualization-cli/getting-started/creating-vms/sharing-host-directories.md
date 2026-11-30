@@ -3,7 +3,7 @@ title: "Sharing host directories inside the VM"
 linkTitle: "Host directory mounts"
 weight: 6
 description: >
-  Mount host folders into running VMs (Anka 3.9.0+)
+  Mount host folders and applications into running VMs (Anka 3.9.0+)
 aliases:
   - "/anka-virtualization-cli/getting-started/creating-vms/#sharing-host-directories-inside-of-the-vm"
   - "/anka-virtualization-cli/getting-started/sharing-host-directories/"
