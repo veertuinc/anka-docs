@@ -43,6 +43,7 @@ Use an OCI registry when:
 - You do not use Anka Build Cloud.
 - Your company already has a container registry with its own access control.
 - You want to add each tool to a VM as a separate layer, or pull public OCI artifacts such as Homebrew bottles or Hugging Face GGUF models.
+- You store several snapshots of one template as tags, and you need to delete one snapshot and keep the tags you pushed before it and after it. See [Delete one tag]({{< relref "templates-and-registries/using-an-oci-registry/_index.md#delete-one-tag" >}}).
 
 Go to [Using an OCI registry]({{< relref "templates-and-registries/using-an-oci-registry/_index.md" >}}).
 
@@ -66,6 +67,7 @@ You can move your tools to thin tags one step at a time, and keep your current t
 | Thin tags (file layers only) | No | Yes, Anka 3.10.0 and later |
 | `--thin` and `push_mode` | Not used | Used |
 | Public OCI artifacts (Homebrew bottles, Hugging Face GGUF models) | No | Yes |
+| Delete one tag of a template | Also deletes every tag pushed after it. Earlier tags stay. | Deletes that tag. Tags pushed before it and after it stay. |
 | Server | You run the Anka Registry on Linux, Docker, or macOS | Your existing registry, or a hosted service |
 
 Before you choose, read [Templates and tags]({{< relref "templates-and-registries/templates-and-tags.md" >}}). It explains how full tags and thin tags behave on a VM.

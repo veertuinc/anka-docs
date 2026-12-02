@@ -24,6 +24,8 @@ Sometimes you'll want to replace an existing VM Template in the Registry with a 
 - A VM Template's Tags in the Registry are versioned starting with 0 (the original tag pushed) and increase with subsequent pushes (1, 2, 3, etc).
 - If Tag 0 and 1 exist, 0 cannot be deleted without deleting 1 as well. This same thing applies to three tags like 0, 1, 2, and deleting 1 will delete 2 but keep 0.
 
+An OCI registry leaves the other tags in place. With tags `v1`, `v2`, and `v3`, deleting `v2` leaves `v1` and `v3`. See [Delete one tag]({{< relref "templates-and-registries/using-an-oci-registry/_index.md#delete-one-tag" >}}).
+
 In the situation of Tag 0 being the only tag for a Template, and then wanting to replace it, you'll want to do the following:
 
 1. Create an empty VM using `anka create TeamA`.

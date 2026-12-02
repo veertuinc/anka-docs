@@ -77,6 +77,22 @@ anka config recv_buffer_size
 
 See [anka registry push connection aborted after 100%]({{< relref "anka-virtualization-cli/troubleshooting/cli/anka-registry-push-connection-aborted-100.md" >}}) for other push issues.
 
+## Delete one tag
+
+Push each snapshot of a VM as its own tag of one template. For example, push `v1`, then `v2`, then `v3`.
+
+Each tag has its own manifest. The manifest lists the layers for that snapshot. A later tag lists its layers by digest, so you can remove the earlier tag name and the later manifest still has its layers.
+
+Delete `v2` in your OCI registry. The registry removes the `v2` name. `v1` and `v3` stay in the tag list. `anka pull -t v1` and `anka pull -t v3` still return those snapshots. `v3` still includes the disk layers it shares with `v2`, because the `v3` manifest still lists those layer digests.
+
+In the Anka Registry, tags of one template are a chain. With tags 0, 1, and 2, deleting 1 also deletes 2. Tag 0 stays. See [Registry VM Templates and Tags]({{< relref "anka-build-cloud/getting-started/registry-vm-templates-and-tags.md" >}}).
+
+Delete the tag with your OCI registry. `anka registry revert` deletes a tag in the Anka Registry only.
+
+{{< hint info >}}
+Two tag names can point at one manifest. They have the same digest. If you delete that manifest, the registry removes both names. A new snapshot push creates a new manifest, so it has its own digest. Deleting an older snapshot leaves the newer one in place.
+{{< /hint >}}
+
 ## Supported registries
 
 Registries must be OCI compliant and support the OCI Distribution API. Veertu has tested and fixed issues for:
