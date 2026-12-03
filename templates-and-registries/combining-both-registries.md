@@ -13,7 +13,7 @@ You can use the Anka Registry and an OCI registry together:
 
 ## Rules
 
-- Pull the full tag from the Anka Registry first. Then pull the thin tags. A pull of a full tag removes the thin tags that you pulled before it.
+- Pull the full tag from the Anka Registry first. Then pull the thin tags. A pull of a full tag checks out that tag. The local thin tags stay on the host, and a later pull of the same layer does not add the files again. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
 - `--thin` and `push_mode` apply only to the pushes to the OCI registry. Use `--thin` for tool tags. A push to the Anka Registry always stores the full tag.
 - The Anka Registry does not store thin tags.
 

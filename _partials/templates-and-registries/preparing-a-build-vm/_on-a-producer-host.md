@@ -9,19 +9,23 @@ Create a new VM:
 ❯ anka push build_vm -t latest
 ```
 
+Delete `build_vm` before you run this sequence again. The VM keeps each thin tag after the first pull. A later `anka pull --thin` of the same layer prints `already up-to-date` and does not add the files.
+
 Or pull a vanilla tag. Use this when the macOS base is already in a registry:
 
 ```bash
-❯ anka pull 27.0.1 -t vanilla
+❯ anka pull --shrink 27.0.1 -t vanilla
 ❯ anka pull --thin 27.0.1 http://registry.example.com/v2/xcode:27.1
 ❯ anka pull --thin 27.0.1 https://ghcr.io/homebrew/core/cmake:4.4.4
 ❯ anka push 27.0.1 -t latest
 ```
 
+`--shrink` deletes the other local tags on `27.0.1`, including thin tags from an earlier build. The `anka pull --thin` commands then apply the layers onto this base. Without `--shrink`, a later pull of the same layer finds the old local tag, prints `already up-to-date`, and leaves the VM on the base tag. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
+
 To pull that vanilla tag from an OCI registry instead:
 
 ```bash
-❯ anka pull 27.0.1 oci://registry.example.com/v2/27.0.1:vanilla
+❯ anka pull --shrink 27.0.1 oci://registry.example.com/v2/27.0.1:vanilla
 ```
 
 `anka push` uses the registry in `ANKA_REGISTRY`. To use a different registry, add the registry URL:

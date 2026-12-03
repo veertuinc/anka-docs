@@ -88,7 +88,7 @@ This phase is only for teams that do not use Anka Build Cloud. Push the macOS ba
 
 ## Rules to follow
 
-- **Pull the full tag first.** Then pull the thin tags. A pull of a full tag removes the thin tags that you pulled before it. See [Full tags and thin tags]({{< relref "templates-and-registries/templates-and-tags.md#full-tags-and-thin-tags" >}}).
+- **Pull the full tag first.** Then pull the thin tags. A pull of a full tag checks out that tag. The current VM matches the full tag. The local thin tags stay on the host. Anka does not add those files again until you delete the local tags or pull the full tag with `--shrink`. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
 - **Use `--thin` for tool tags.** Leave `push_mode` at `1`. Do not use `--thin` when you push a full template. A push with `--thin` or with `push_mode` `2` makes a thin tag. A thin tag does not include the macOS disk.
 - **Use tag names that do not change.** Use names such as `xcode-26.1`, not `xcode-latest`. The Anka Registry gives each new tag a new number. An OCI registry replaces a tag when you push the same tag name again.
 - **Record the minimum macOS version.** A thin tag applies to any VM, but the tool in it can need a specific macOS version. Put the version in the tag name or the tag description.
@@ -99,4 +99,4 @@ This phase is only for teams that do not use Anka Build Cloud. Push the macOS ba
 
 In Phases 2 and 3, your old templates stay in the Anka Registry, and nothing changes them. To go back, point your CI jobs at the old tag.
 
-On a VM, pull the full tag again to get a clean VM. When you delete a local thin tag, the files from that tag stay on the VM.
+On a VM, pull the full tag again to get a clean current disk. That pull leaves the local thin tags on the host. To apply them again, delete those tags or use `--shrink` on the full pull, then pull the thin tags again. When you delete a local thin tag, the files from that tag stay on the current VM.

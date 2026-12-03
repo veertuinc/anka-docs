@@ -11,7 +11,7 @@ weight: 4
 
 Anka 3.10.0 and later can pull tools onto a VM as thin tags from an OCI registry. The Controller cannot pull OCI tags, full or thin, but it can use a template that you build from them:
 
-1. On a producer host, pull the macOS base tag from the Anka Registry.
+1. On a producer host, pull the macOS base tag from the Anka Registry. Use `--shrink` when that VM already has thin tags from an earlier build.
 2. Pull each thin tag onto that VM, in order.
 3. Push the finished VM to the Anka Registry.
 

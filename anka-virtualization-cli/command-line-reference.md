@@ -143,6 +143,8 @@ To create a VM from a file that lists [OCI tags]({{< relref "templates-and-regis
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/pull/_index.md" >}}
 
 `--thin`, `--transform`, and `--dry-run` apply when you pull a thin tag. See [Pull OCI tags]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#pull-oci-tags" >}}).
+
+A later `anka pull --thin` of the same layer digest prints `already up-to-date` and leaves the VM unchanged. The local thin tag stays until you delete it, or until you pull a full tag with `--shrink`. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
 ## Mount
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/mount/_index.md" >}}
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/mount/_extra.md" >}}

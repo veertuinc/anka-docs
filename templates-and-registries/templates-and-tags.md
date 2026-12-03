@@ -28,6 +28,8 @@ Local tags, clones, and how clones share disk layers are in [VM clones, tags, an
 
 Use `--thin` when you push or pull a tool as a thin tag. `--thin` uses only the last layer of a tag. The base tags stay out. Leave `push_mode` at `1` (the default). `--thin` applies only to an OCI registry.
 
+Anka applies that layer once and keeps it in a local tag. A later pull of the same layer digest leaves the VM unchanged. A pull of the full base tag does not delete the local thin tag. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
+
 For an example, see [Push OCI tags with `--thin`]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#with---thin" >}}).
 
 ## Push modes

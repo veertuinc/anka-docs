@@ -32,7 +32,7 @@ You can use a registry that you already have, such as Docker Hub, Google Artifac
 A tag in an OCI registry is an OCI tag. An OCI tag is one of two types:
 
 - **Full tags** (Anka 3.9.0 and later). A full tag includes the macOS disk. It is the same as a tag in the Anka Registry.
-- **Thin tags** (Anka 3.10.0 and later). A thin tag holds only file layers, such as the files for one tool like Xcode. It does not include the macOS disk. You can pull a thin tag onto any VM. Thin tags stack on the VM in the order that you pull them.
+- **Thin tags** (Anka 3.10.0 and later). A thin tag holds only file layers, such as the files for one tool like Xcode. It does not include the macOS disk. You can pull a thin tag onto any VM. Thin tags stack on the VM in the order that you pull them. Anka applies each layer once. A later pull of the same layer leaves the VM unchanged. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
 
 {{< hint info >}}
 Public OCI artifacts are thin tags. Examples: Homebrew bottles such as `cmake`, and GGUF models from Hugging Face (`oci://hf.co/...`). You can pull them onto a VM without Homebrew or a model download step inside the guest.

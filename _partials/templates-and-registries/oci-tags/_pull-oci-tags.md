@@ -1,5 +1,9 @@
 Pull more than one thin tag onto the same VM.
 
+{{< hint warning >}}
+Anka applies a thin tag once. The layer stays in a local tag on the host. A later pull of the same layer digest prints `already up-to-date` and leaves the VM unchanged. A pull of the full base tag does not delete that local tag. See [A thin tag is applied once]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md#a-thin-tag-is-applied-once" >}}).
+{{< /hint >}}
+
 {{< hint info >}}
 Later pulls can come from other OCI registries.
 {{< /hint >}}
@@ -71,8 +75,59 @@ usr/local/cmake/4.4.4/bin/ctest
 ```
 
 {{< hint warning >}}
-Deletion of a tag from the VM (like `anka delete 27.0.1 --tag cmake--4.4.4`) does NOT remove the data from the VM. To go back to the state before the thin tag pull, pull a full tag again. The full tag can come from the Anka Registry or from an OCI registry.
+`anka delete 27.0.1 --tag cmake--4.4.4` removes the local tag. The files from that tag stay on the current VM. To return the current VM to the state before the thin pull, pull a full tag again. The full tag can come from the Anka Registry or from an OCI registry. That full pull leaves the other local thin tags on the host.
 {{< /hint >}}
+
+### A thin tag is applied once
+
+A thin pull stores the layer in a local tag on the host. Anka copies the files onto the VM on that first pull. It does that once for each layer digest.
+
+The local tag name is the repository name, two hyphens, and the remote tag. `oci://ghcr.io/homebrew/core/cmake:4.3.4` creates the local tag `cmake--4.3.4`. `anka show <vm> tag` lists these tags.
+
+A later `anka pull --thin` of the same digest finds the layer in that local tag. The command succeeds and prints `already up-to-date`. The VM stays as it is. With `ANKA_LOG_LEVEL=debug`, the log contains `layer <digest> found locally`.
+
+A pull of the full base tag checks out the base tag. The files from the thin tag are not on the current VM. The local thin tag stays. The next thin pull of the same digest finds that layer and does not copy the files onto the VM.
+
+Each local thin tag keeps its own disk chain. The full pull moves the current VM back to the base chain and leaves the thin tag's chain on the host. The next thin pull uses that old chain. When the layer digest is already in the chain, the pull stops.
+
+A new full tag, another pull of the base, or another change to the base disk has the same result. Anka does not copy the old thin layers onto that base. The local thin tags stay until you remove them.
+
+This is the sequence that looks like a no-op:
+
+1. Pull the base template. The VM matches that full tag.
+2. On a clone, change files and push the clone with `--thin`.
+3. `anka pull --thin` of that tag onto the base VM. Anka applies the files once and creates the local tag.
+4. Pull the base template again. The file changes from step 2 are gone. The local thin tag is still on the host.
+5. `anka pull --thin` of the same tag and digest. Anka prints `already up-to-date`. The file changes from step 2 are still absent.
+
+Apply the thin tags again in this order:
+
+1. Pull the full base tag, so the current disk is that base.
+2. Remove the local thin tags.
+3. Pull each thin tag again, in the original order.
+
+Pull the base tag with `--shrink` when every other local tag is a thin tag you will pull again. `--shrink` deletes every local tag except the tag you pull:
+
+```bash
+❯ anka pull --shrink 27.0.1 -t vanilla
+❯ anka pull --thin 27.0.1 oci://registry.example.com/v2/xcode:27.1
+❯ anka pull --thin 27.0.1 oci://ghcr.io/homebrew/core/cmake:4.4.4 --transform 's|cmake/4.4.4|usr/local'
+```
+
+To remove one thin tag and keep the other local tags, pull the full base tag, then delete that thin tag:
+
+```bash
+❯ anka pull 27.0.1 -t vanilla
+❯ anka show 27.0.1 tag
+❯ anka delete 27.0.1 --tag xcode--27.1 --yes
+❯ anka pull --thin 27.0.1 oci://registry.example.com/v2/xcode:27.1
+```
+
+Delete the local thin tag after the current VM is the full base tag. `anka delete --tag` removes the tag name. The layer stays on the current disk when that disk still has the layer. The next thin pull then finds the layer and prints `already up-to-date`.
+
+When a thin pull applies a new layer, `--shrink` then deletes the other local tags, including the base tag, and keeps the thin tag. Put `--shrink` on the pull of the full base tag.
+
+A new layer digest is a different layer. When the local thin tag still exists, Anka adds the new layer onto that tag's disk chain. The current VM disk is a separate chain until you delete the local tag and pull again.
 
 ### Pull a GGUF model from Hugging Face
 
