@@ -42,6 +42,7 @@ Outside of the config environment variables, there are a few others you might fi
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/config/_example.md" >}}
 ## Show
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/show/_index.md" >}}
+{{< include file="_partials/anka-virtualization-cli/command-line-reference/show/_extra.md" >}}
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/show/_example.md" >}}
 ### show {name/uuid} name
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/show/name/_index.md" >}}
@@ -130,6 +131,8 @@ To create a VM from a file that lists [OCI tags]({{< relref "templates-and-regis
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/start/_index.md" >}}
 ## Stop
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/stop/_index.md" >}}
+{{< include file="_partials/anka-virtualization-cli/command-line-reference/stop/_extra.md" >}}
+{{< include file="_partials/anka-virtualization-cli/command-line-reference/stop/_example.md" >}}
 ## Clone
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/clone/_index.md" >}}
 ## Push
@@ -204,12 +207,7 @@ To create a VM from a file that lists [OCI tags]({{< relref "templates-and-regis
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/registry/revert/_index.md" >}}
 ## Cp
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_index.md" >}}
-{{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_example.md" >}}
-## Cp
-{{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_index.md" >}}
-{{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_example.md" >}}
-## Cp
-{{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_index.md" >}}
+{{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_extra.md" >}}
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/cp/_example.md" >}}
 ## License
 {{< include file="_partials/anka-virtualization-cli/command-line-reference/license/_index.md" >}}
