@@ -1,10 +1,11 @@
 ---
 date: 2019-12-12T00:00:00-00:00
 title: "What is Anka?"
+seo_title: "What Is Anka? macOS Virtualization & VMs for iOS CI/CD"
 weight: 1
 description: >-
-  What Anka is: macOS virtualization and Build Cloud tools for DevOps
-  and CI/CD teams that build and test macOS or iOS apps.
+  Anka is macOS virtualization software by Veertu for Apple Silicon and Intel
+  Macs. Run ephemeral macOS VMs locally or orchestrate them for iOS CI/CD.
 ---
 
 {{< include file="_partials/what-is-anka/_short-what-is.md" >}}
