@@ -7,11 +7,22 @@ weight: 100
 
 ## Current Version
 
+### 1.52.3 (1.52.3-5a9d8d20) - Dec 14th, 2026
+
+{{< hint warning >}}
+- This release requires a Registry version of 1.48.0 or higher.
+- We've also updated the required ETCD version to 3.5.36.
+{{< /hint >}}
+
+- [Download](https://veertu.com/download-anka-build/)
+- **Security:** Upgraded dependencies to patch various security vulnerabilities | GO-2026-6813, GO-2026-7051, GO-2026-7052, GO-2026-7052, GO-2026-7051, GO-2026-7049, GO-2026-7039, GO-2026-7038, and GO-2026-7037
+- (Required ETCD Version: >= 3.5.36)
+
 ### 1.52.2 (1.52.2-4c2e03d0) - Nov 26th, 2026
 
 {{< hint warning >}}
 - This release requires a Registry version of 1.48.0 or higher.
-- We've also updated the required ETCD version to 3.5.35.
+- We've also updated the required ETCD version to 3.5.36.
 {{< /hint >}}
 
 - [Download](https://veertu.com/download-anka-build/)
