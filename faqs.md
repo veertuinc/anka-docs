@@ -6,6 +6,12 @@ description: >
   Frequently Asked Questions
 ---
 
+## Is Anka SaaS?
+
+No. Anka is self-hosted enterprise software that you install and operate on your own infrastructure—on premises behind your firewall, on rented Macs, or on AWS EC2 Mac instances in your own AWS account. Veertu does not host your fleet, VM templates, source code, or build logs. License activation and automatic commercial license renewal contact `licensing.veertu.com` to validate or extend the key only, without uploading VM contents, source code, or build logs. See [Where Anka Runs]({{< relref "where-anka-runs.md" >}}) for full details.
+
+---
+
 ## How do we differ from competition?
 
 #### Mature and Battle-tested Ecosystem

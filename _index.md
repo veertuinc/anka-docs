@@ -2,8 +2,9 @@
 title: "Anka Documentation"
 seo_title: "Anka Docs: macOS VM CLI, Build Cloud & CI/CD Setup | Veertu"
 description: >-
-  Official Veertu Anka docs: install the macOS virtualization CLI, build VM
-  templates, run Anka Build Cloud on Apple Silicon or AWS EC2 Mac, and CI plugins.
+  Official Veertu Anka docs for self-hosted, enterprise macOS virtualization
+  (not SaaS): install the CLI, build VM templates, and run Anka Build Cloud
+  on premises or in your own AWS account.
 cascade:
   - type: "docs"
 ---

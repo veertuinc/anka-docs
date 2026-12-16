@@ -9,7 +9,7 @@ cascade:
 
 ## What is Anka Develop?
 
-Anka Develop is a free, but limited, version of our Anka Virtualization software.
+Anka Develop is a free, limited version of our self-hosted Anka Virtualization software that runs locally on each developer's own Mac laptop.
 
 ## How does it differ from Anka Build and Flow?
 

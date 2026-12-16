@@ -8,4 +8,6 @@ cascade:
   - type: "docs"
 ---
 
+Anka Flow is self-hosted software that runs locally on your developers' own Macs, with optional access to an Anka Registry that you operate.
+
 {{< include file="_partials/Anka Flow/setup.md" >}}

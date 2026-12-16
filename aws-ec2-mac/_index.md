@@ -9,7 +9,7 @@ aliases:
   - /anka-virtualization-cli/getting-started/aws-ec2-mac/
 ---
 
-Veertu provides AMIs with Anka Virtualization pre-installed and macOS pre-configured with our best practices. Use them to get started on AWS EC2 Mac instances (mac1 Intel and mac2+ Apple silicon) without purchasing and managing your own hardware.
+Veertu provides AMIs with Anka Virtualization pre-installed and macOS pre-configured with our best practices. Use them to get started on AWS EC2 Mac instances (mac1 Intel and mac2+ Apple silicon) without purchasing and managing your own hardware. Each AMI runs on EC2 Mac instances inside your own AWS account—Veertu supplies the image, and does not operate or have access to your instances.
 
 With Anka on your EC2 Mac instance, you can:
 

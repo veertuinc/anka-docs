@@ -2,31 +2,34 @@
 title: "Anka Build Cloud"
 weight: 4
 description: >-
-  Manage Anka VM templates and tags, orchestrate macOS VMs for CI/CD,
-  and run Anka Controller, Registry, and nodes.
+  Self-hosted orchestration software you install on your own infrastructure to
+  manage Anka VM templates and tags, run macOS VMs for CI/CD, and operate the
+  Anka Controller, Registry, and nodes.
 ---
+
+## What is the Anka Build Cloud?
+
+{{< include file="_partials/what-is-anka/_self-hosted.md" >}}
+
+Anka Build Cloud is software you install on your own infrastructure to store and manage [Anka VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}) in a central repository, orchestrate on-demand (or persistent) macOS VMs for your CI/CD or developers, and view usage and logs. It gives macOS teams a container-like workflow while keeping every component inside your environment. See [Where Anka runs]({{< relref "where-anka-runs.md" >}}) for deployment boundaries and outbound network details.
 
 {{< hint info >}}
 Anka Build components support heterogeneous build nodes; You can connect both Anka 2 (intel processors) and Anka 3 (apple processors) nodes to your Build Cloud Controller/Registry.
 {{< /hint >}}
 
-## What is the Anka Build Cloud?
-
-Docker and DockerHub revolutionized the way developers could build and test their software. However, Docker does not at the time of writing this support macOS. This is why we've created the Anka Build Cloud. The Anka Build Cloud is a suite of software which allows you to manage and store [Anka VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}) in a central repository, orchestrate on-demand (or persistent) macOS VMs for your CI/CD (or developers), and visualize usage or logs.
-
 ![High level architecture]({{< siteurl >}}images/anka-build/anka-build-cloud.webp)
 
 ### Anka Controller
 
-This is a web UI and REST API which helps manage VM Instances and [VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}).
+This is a self-hosted web UI and REST API that you deploy to manage VM Instances and [VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}).
 
 ### Anka Registry
 
-This is a repository for your Anka [VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}).
+This is a self-hosted repository that you deploy to store and distribute your Anka [VM Templates and Tags]({{< relref "anka-virtualization-cli/getting-started/creating-vms/vm-clones-and-tags.md" >}}).
 
 ### Anka Virtualization Nodes
 
-These Nodes have our [Virtualization software]({{< relref "anka-virtualization-cli/_index.md" >}}) installed to run the VMs that you launch from the Controller (or through your CI/CD software). Once joined to the Controller, it will start an agent on the node to communicate and pull tasks from the controller queue.
+These are macOS hosts you operate with our [Virtualization software]({{< relref "anka-virtualization-cli/_index.md" >}}) installed to run the VMs that you launch from the Controller (or through your CI/CD software). Once joined to the Controller, it will start an agent on the node to communicate and pull tasks from the controller queue.
 
 ---
 

@@ -4,7 +4,7 @@ title: "Advanced Security Features (CLOUD)"
 linkTitle: "Advanced Security Features"
 weight: 8
 description: >
-  Methods to protect your Anka Build Cloud Controller & Registry.
+  Methods to protect the Anka Build Cloud Controller & Registry you run.
 ---
 
 ## Overview

@@ -9,6 +9,12 @@
     <td style="border-right: 1px solid #d1d1e0"><b>Term</b></td>
     <td style="background-color: #f2e6ff;"><b>Definition</b></td>
   </tr>
+  <tr id="build-cloud">
+    <td style="font-weight: bold; border-right: 1px solid #d1d1e0">Build Cloud</td>
+    <td style="width: 75%">
+      {{< /rawhtml >}}{{< include file="_partials/glossary/build-cloud/index.md" >}}{{< rawhtml >}}
+    </td>
+  </tr>
   <tr id="node">
     <td style="font-weight: bold; border-right: 1px solid #d1d1e0"">Node</td>
     <td style="width: 75%">

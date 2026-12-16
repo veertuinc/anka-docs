@@ -1,4 +1,9 @@
-Veertu's Anka and Build Cloud is a suite of software tools built for small or enterprise level macOS virtualization needs. It enables the creation, storage, and management of macOS virtual machines (VMs), offering a user experience similar to what Docker and Docker Hub provide for container management, but with an added orchestrator component. Anka is specifically designed for DevOps, CI/CD, and Automation teams that need to build and test macOS or iOS applications.
+---
+---
+
+{{< include file="_partials/what-is-anka/_self-hosted.md" >}}
+
+Veertu's Anka and Anka Build Cloud form a suite of enterprise-grade macOS virtualization software for DevOps, CI/CD, and automation teams that build and test macOS or iOS applications. You create, store, and manage macOS virtual machines (VMs) in your own environment using a workflow similar to Docker and a container registry, with an added orchestrator component. For details on where each component runs and what contacts external services, see [Where Anka runs]({{< relref "where-anka-runs.md" >}}).
 
 Anka is a mature and battle-tested solution for small or large-scale macOS virtualization. Leveraging a combination of custom and Apple hypervisor/virtualization technology, Anka offers enhanced performance and security. It provides a simple CLI for generating Anka macOS VMs as well as tools like [Packer](https://github.com/veertuinc/packer-plugin-veertu-anka). You can then manage the VMs as Templates/Tags in the Anka Registry (part of the Anka Build Cloud), or in an OCI registry that you already use, such as Docker Hub, Amazon ECR, or Google Artifact Registry. Push and pull them to and from hosts in your macOS cluster. Starting in Anka 3.10.0, you can also store each tool, such as Xcode, as its own thin [OCI tag]({{< relref "templates-and-registries/using-an-oci-registry/oci-tags.md" >}}). Install a tool once, then add it to any VM, and update it without a rebuild of the full VM.
 
