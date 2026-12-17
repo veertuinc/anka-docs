@@ -7,6 +7,22 @@ weight: 100
 
 ## Current Version
 
+### 1.53.0 (1.53.0-b44a1cd1) - Dec 17th, 2026
+
+{{< hint warning >}}
+- This release requires a Registry version of 1.48.0 or higher.
+- We've also updated the required ETCD version to 3.5.36.
+{{< /hint >}}
+
+- [Download](https://veertu.com/download-anka-build/)
+- **Security:** Upgraded dependencies to patch various security vulnerabilities
+- **New Feature:** [Create a template from the Controller]({{< relref "whats-new/build-cloud-1.53.0/index.md#create-template" >}}). **Templates > Create** builds a macOS VM on a node and pushes it to the Registry. The [Create Template API]({{< relref "whats-new/build-cloud-1.53.0/index.md#create-template-api" >}}) runs the same job.
+- (Required ETCD Version: >= 3.5.36)
+
+---
+
+## Previous Versions
+
 ### 1.52.3 (1.52.3-5a9d8d20) - Dec 14th, 2026
 
 {{< hint warning >}}
@@ -28,10 +44,6 @@ weight: 100
 - [Download](https://veertu.com/download-anka-build/)
 - **Security:** Upgraded dependencies to patch various security vulnerabilities | GO-2026-6278, GO-2026-6974, GO-2026-6975
 - (Required ETCD Version: >= 3.5.36) **NEW**
-
----
-
-## Previous Versions
 
 ### 1.52.1 (1.52.1-72c29153) - Nov 17th, 2026
 

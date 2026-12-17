@@ -7,6 +7,8 @@ weight: 4
 
 {{< include file="_partials/anka-build-cloud/vm-templates.md" >}}
 
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template.md" >}}
+
 ## Build templates from thin tags
 
 Anka 3.10.0 and later can pull tools onto a VM as thin tags from an OCI registry. The Controller cannot pull OCI tags, full or thin, but it can use a template that you build from them:

@@ -1552,6 +1552,10 @@ curl "http://anka.controller/api/v1/image?id=cc55f7dd-5280-4120-461c-9b0ef9b4013
 
 ---
 
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api.md" >}}
+
+---
+
 ### Group
 
 #### Create Group
