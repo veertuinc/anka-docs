@@ -3,9 +3,7 @@ date: 2026-12-17T01:00:00-00:00
 title: "Anka Build Cloud Controller & Registry Version 1.53.0"
 ---
 
-## Create a template from the Controller UI
-
-### Create a template from the Controller {#create-template}
+## Create a template from the Controller UI {#create-template}
 
 {{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/create-a-template-from-the-controller.md" >}}
 
@@ -45,9 +43,7 @@ title: "Anka Build Cloud Controller & Registry Version 1.53.0"
 
 {{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/recent-creations.md" >}}
 
-## Create a template from the API
-
-### Create a template API {#create-template-api}
+## Create a template from the API {#create-template-api}
 
 {{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/create-a-template-api.md" >}}
 
