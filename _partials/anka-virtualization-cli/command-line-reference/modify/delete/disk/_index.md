@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 delete disk --help
+> anka modify 26.6.2 delete disk --help
 usage: hard-drive,disk index
 
    Remove disk

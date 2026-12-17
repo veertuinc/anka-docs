@@ -36,7 +36,7 @@ title: "Anka Virtualization 3.10.0"
 
 ## System proxy and PAC support
 
-CLI HTTP requests now use the macOS system proxy settings for the request URL. VM network traffic does not use this proxy.
+CLI HTTP requests now use the macOS system proxy settings for the request URL, including a PAC URL. You can also set `http_proxy`, `https_proxy`, and `no_proxy`. VM network traffic does not use this proxy. See [Proxy for CLI requests]({{< relref "anka-virtualization-cli/getting-started/understanding-vm-networking.md#proxy-for-cli-requests" >}}).
 
 These requests use the system proxy:
 

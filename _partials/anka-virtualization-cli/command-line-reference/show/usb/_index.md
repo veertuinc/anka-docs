@@ -1,4 +1,4 @@
 ```shell
-> anka show 14.2.1 usb --help
+> anka show 26.6.2 usb --help
 
 ```

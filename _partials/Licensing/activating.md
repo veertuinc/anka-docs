@@ -14,7 +14,7 @@ Corporate networks can sometimes block access to our licensing server. The machi
 {{< /hint >}}
 
 {{< hint info >}}
-If you're using a proxy, Anka recognizes the standard `http_proxy` and `https_proxy` env variables. However, `sudo` will not pass the environment by default, so activation should be called with `sudo -E anka license activate {LICENSE}` to pass the current user's `*_proxy` envs into sudo.
+If you use a proxy, set `http_proxy`, `https_proxy`, and `no_proxy`. See [Proxy for CLI requests]({{< relref "anka-virtualization-cli/getting-started/understanding-vm-networking.md#proxy-for-cli-requests" >}}). `sudo` does not pass the environment, so activate with `sudo -E anka license activate {LICENSE}`.
 {{< /hint >}}
 
 ```shell

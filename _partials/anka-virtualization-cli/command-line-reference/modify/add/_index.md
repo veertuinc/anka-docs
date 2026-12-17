@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 add --help
+> anka modify 26.6.2 add --help
 usage: add <command>
 
    Add new items to a VM configuration

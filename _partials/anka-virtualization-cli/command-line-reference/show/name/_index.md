@@ -1,4 +1,4 @@
 ```shell
-> anka show 15.6.1 name --help
+> anka show 26.6.2 name --help
 
 ```

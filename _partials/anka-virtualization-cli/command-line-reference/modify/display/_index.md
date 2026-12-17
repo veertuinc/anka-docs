@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 display --help
+> anka modify 26.6.2 display --help
 usage: display [options]
 
    Configure displays

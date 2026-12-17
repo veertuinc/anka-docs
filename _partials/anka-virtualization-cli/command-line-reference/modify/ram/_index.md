@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 ram --help
+> anka modify 26.6.2 ram --help
 usage: ram [size]
 
    Set RAM size and parameters

@@ -1,4 +1,4 @@
 ```shell
-> anka registry show 15.6.1 display --help
+> anka registry show 26.6.2 display --help
 
 ```

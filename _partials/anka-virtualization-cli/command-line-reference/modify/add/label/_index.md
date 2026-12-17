@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 add label --help
+> anka modify 26.6.2 add label --help
 usage: label [options] [name] [value]
 
    Assign labels to a VM in key/value form

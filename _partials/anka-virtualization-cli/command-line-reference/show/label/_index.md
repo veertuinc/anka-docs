@@ -1,5 +1,5 @@
 ```shell
-> anka show 15.6.1 label --help
+> anka show 26.6.2 label --help
 usage: label [name]
 
    Show assigned VM labels

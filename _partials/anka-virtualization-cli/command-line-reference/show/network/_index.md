@@ -1,5 +1,5 @@
 ```shell
-> anka show 15.6.1 network --help
+> anka show 26.6.2 network --help
 usage: network [options]
 
    Network information

@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 delete --help
+> anka modify 26.6.2 delete --help
 usage: delete <command>
 
    Remove items from a VM configuration

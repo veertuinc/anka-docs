@@ -1,4 +1,4 @@
 ```shell
-> anka registry show 15.6.1 cpu --help
+> anka registry show 26.6.2 cpu --help
 
 ```

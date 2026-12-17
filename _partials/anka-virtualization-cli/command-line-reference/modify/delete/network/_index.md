@@ -1,4 +1,4 @@
 ```shell
-> anka modify 15.6.1 delete network --help
+> anka modify 26.6.2 delete network --help
 
 ```

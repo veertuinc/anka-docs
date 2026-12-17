@@ -1,5 +1,5 @@
 ```shell
-> anka show 15.6.1 disk --help
+> anka show 26.6.2 disk --help
 usage: disk [options]
 
    Disk information

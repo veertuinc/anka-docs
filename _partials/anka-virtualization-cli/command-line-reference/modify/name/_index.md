@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 name --help
+> anka modify 26.6.2 name --help
 usage: name name
 
    Set new name for the VM

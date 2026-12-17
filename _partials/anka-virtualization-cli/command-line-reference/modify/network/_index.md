@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 network --help
+> anka modify 26.6.2 network --help
 usage: network [options]
 
    Modify network card settings

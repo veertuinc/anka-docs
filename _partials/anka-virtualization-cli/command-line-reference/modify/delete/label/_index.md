@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 delete label --help
+> anka modify 26.6.2 delete label --help
 usage: label [options] [label...]
 
    Remove labels

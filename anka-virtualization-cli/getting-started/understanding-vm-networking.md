@@ -4,7 +4,57 @@ linkTitle: "Understanding VM Networking"
 weight: 5
 date: 2017-01-20
 description: >
-  Understanding Anka VM networking
+  VM network modes, and the proxy for CLI HTTP requests
+---
+
+## Proxy for CLI requests
+
+The `anka` CLI on the host can send HTTP through the macOS system proxy or through the `http_proxy`, `https_proxy`, and `no_proxy` environment variables. VM network traffic uses the VM network mode described later on this page.
+
+These requests use the proxy:
+
+- Registry HTTP, including `anka pull`, `anka push`, the OCI registry API, and the registry handshake.
+- An HTTP or HTTPS installer download during `anka create`.
+- The tools feed download during `anka create`.
+- The license key lookup from `anka license show -k`.
+
+Anka 3.10.0 and later read the macOS system proxy for the request URL. When that proxy is enabled and the host is not in the system proxy exception list, the CLI uses it. `http_proxy`, `https_proxy`, and `no_proxy` apply when the system proxy is off for that URL. A host in the system proxy exception list also falls through to those variables.
+
+### Environment variables
+
+Set these variables for the user that runs `anka`. Set both `http_proxy` and `https_proxy`. If you set only one of them, `anka license activate` uses that value for HTTP and HTTPS.
+
+| Variable | Purpose |
+| --- | --- |
+| `http_proxy`, `HTTP_PROXY` | Proxy URL for HTTP |
+| `https_proxy`, `HTTPS_PROXY` | Proxy URL for HTTPS |
+| `no_proxy`, `NO_PROXY` | Hosts that connect directly |
+
+`no_proxy` is a comma-separated list. An entry can be `*`, a host name, a domain suffix, or an IPv4 or IPv6 address with a CIDR mask. `*` matches every host. A domain suffix starts with `.`, for example `.example.com`.
+
+```shell
+export http_proxy=http://192.0.2.10:8080
+export https_proxy=http://192.0.2.10:8080
+export no_proxy=localhost,127.0.0.1,.example.com
+```
+
+`sudo` drops these variables. Activate a license with `sudo -E anka license activate {LICENSE}` so the variables reach Anka. See [Activating your License]({{< relref "anka-virtualization-cli/getting-started/activating-your-anka-license.md" >}}).
+
+### macOS system proxy
+
+The system proxy can be any of these types:
+
+- HTTP
+- HTTPS
+- SOCKS
+- A Proxy Auto-Configuration (PAC) URL. Anka downloads the PAC script and uses the proxy that the script returns.
+
+An entry in the system proxy exception list can be `*`, a host name, a domain suffix, or an IPv4 or IPv6 address with a CIDR mask. A domain suffix starts with `.` or `*.`, for example `.example.com` or `*.example.com`.
+
+{{< hint info >}}
+During `anka create`, this proxy applies to the installer download and the tools feed download on the host. The VM still needs its own network for macOS setup. To create a VM with VM networking off, set `ANKA_NETWORK_DISCONNECTED=true`. See [VM creation is stuck or failing]({{< relref "anka-virtualization-cli/troubleshooting/cli/anka-create-stuck-or-failing.md" >}}).
+{{< /hint >}}
+
 ---
 
 ## Prerequisites

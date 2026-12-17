@@ -49,8 +49,8 @@ Creation can take 20–60+ minutes depending on download speed and macOS version
 
 1. [Anka Virtualization is installed.]({{< relref "anka-virtualization-cli/getting-started/installing-the-anka-virtualization-package.md" >}})
 2. **Network:** The host needs outbound access to Apple endpoints for IPSW download and setup. See [Apple's documentation](https://support.apple.com/101555) and whitelist required CDN URLs in corporate firewalls.
-   - `http_proxy` / `https_proxy` do **not** work for `anka create`.
-   - If you must block network during create, use `ANKA_NETWORK_DISCONNECTED=true` (see [creation troubleshooting]({{< relref "anka-virtualization-cli/troubleshooting/cli/anka-create-stuck-or-failing.md" >}})).
+   - Host downloads during `anka create` can use [the CLI proxy]({{< relref "anka-virtualization-cli/getting-started/understanding-vm-networking.md#proxy-for-cli-requests" >}}) (`http_proxy`, `https_proxy`, `no_proxy`, or the macOS system proxy). Those settings do not configure the network inside the VM.
+   - If you must block VM networking during create, use `ANKA_NETWORK_DISCONNECTED=true` (see [creation troubleshooting]({{< relref "anka-virtualization-cli/troubleshooting/cli/anka-create-stuck-or-failing.md" >}})).
    - Antivirus (CrowdStrike, and similar) often blocks VM startup; disable or whitelist Anka.
 3. **Hardware:** The host must support the guest macOS version you want. See [Supported macOS versions]({{< relref "anka-virtualization-cli/getting-started/creating-vms/supported-macos-versions.md" >}}).
 4. **ARM only:** Use `.ipsw` files, not `.app` installers. Do not run `sudo anka create` over SSH; use VNC + Terminal or create as your normal user.

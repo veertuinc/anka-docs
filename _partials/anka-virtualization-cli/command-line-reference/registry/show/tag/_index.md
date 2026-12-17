@@ -1,5 +1,5 @@
 ```shell
-> anka registry show 15.6.1 tag --help
+> anka registry show 26.6.2 tag --help
 usage: tag [options]
 
    Show template tags

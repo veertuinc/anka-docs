@@ -24,7 +24,7 @@ To get more verbose errors, run `ANKA_CLICK_DEBUG=1 anka --debug create...`. If 
     - Make sure you're on the latest Anka CLI version.
     - `rm -f ~/.anka/tools/*` and then try again. This will clear out any older click scripts that might be causing issues.
     - Uninstall Anka CLI fully (`sudo /Library/Application\ Support/Veertu/Anka/tools/uninstall.sh`), then reinstall it.
-    - If attempting to set/use `http_proxy` or `https_proxy`, they will not work. There is a requirement for full internet access to set up macOS properly in later 15.x VM versions. You'll need to use `ANKA_NETWORK_DISCONNECTED=true` when creating the VM to temporarily disable networking entirely and eliminate the requirement.
+    - `http_proxy`, `https_proxy`, and `no_proxy` apply to host downloads during `anka create`. They do not give the VM a network path. Later 15.x guests still need VM networking for macOS setup. Set `ANKA_NETWORK_DISCONNECTED=true` to create the VM with VM networking off. See [Proxy for CLI requests]({{< relref "anka-virtualization-cli/getting-started/understanding-vm-networking.md#proxy-for-cli-requests" >}}).
     - You're trying to anka create a VM through SSH with `sudo anka create...`. Apple's security changes in later macOS versions make this problematic. You should use VNC > Terminal to create the VM instead as sudo, or, just create it as the current non-root user.
     - The required apple URLs are not whitelisted in your firewall/proxy. See https://support.apple.com/101555 for more information.
     - If the VM log shows `The virtual machine failed to start`, this is a problem with the Virtualization APIs accessing the keychain. Follow these steps:

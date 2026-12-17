@@ -11,6 +11,32 @@ Not all plugins are maintained by Veertu Inc developers. You might not see them 
 
 ## Current Version
 
+### 3.10.3 - December 16th, 2026
+
+{{< hint warning >}}
+
+ARM/Silicon specific issues:
+
+- There is an issue where connecting to the VM over port forwarding for the first time will show a prompt on the host's desktop saying `"Allow ankahv-arm64 to find devices on local networks"`. You will need to manually approve this until a solution is provided by Apple. 
+- Nested virtualization is not functional inside of VMs yet.
+- USB passthrough does not support iPhones or other devices with isochronous endpoints, such as most webcams and audio devices. Some Android devices disconnect and connect again approximately one time each second. We reported this to Apple as FB25252156. See [USB Passthrough for Silicon]({{< relref "whats-new/anka-3.10.0/index.md#usb-passthrough-for-silicon" >}}).
+- **Breaking change — upgrade your Cloud Controller before you upgrade the CLI.** The default Cloud Agent that comes with this version is **1.50.0**. Your Cloud Controller must be **1.50.0 or later**. An older Controller does not work with this Agent. Install or upgrade the Controller first, then upgrade the CLI.
+
+{{< /hint >}}
+
+- **NOTE: Addons upgrade is not required.**
+- **MAJOR UPDATE / BREAKING CHANGE**: Existing licenses will continue to work, however, you will need to obtain a new license from our team to activate on new or renew existing machines. We will be reaching out to all customers to assist with this.
+- **New Feature:** [Read-only host directory mounts.]({{< relref "whats-new/anka-3.10.3/index.md#read-only-host-directory-mounts" >}}) Use this to mount a host app, such as Xcode, so the VM can open it and cannot change it. Commands: `anka mount --ro`, `anka modify mount --ro`, and `anka start --mount-ro`.
+- **Improvement:** `anka push vm:tag` reads the tag from the VM argument. You can omit `--tag` when the tag is written after the colon. For example, `anka push myvm:v1`.
+- **Improvement:** Registry commands infer OCI from the image name. A name with a repository prefix (`prefix/name`) uses OCI, so you can omit `--oci-version`. A URL that contains `/v2`, or an `oci://` URL, also uses OCI.
+- **Improvement:** Set `ANKA_STOP_GRACEFUL_ONLY=1` and a finite `ANKA_OPERATIONS_TIMEOUT`. If `anka stop` times out or cannot reach the VM, it leaves the VM running or terminating and does not force-stop it.
+- **Bug Fix:** `anka start` crashed when a configured mount host folder did not exist. It now exits with an error that names the missing folder.
+- **Bug Fix:** A graphics problem on macOS 27.3 blocked `anka create` and `anka view`.
+- **Bug Fix:** `anka pull --thin` failed while downloading a large OCI layer. The import process exited, and the pull ended with `Broken pipe`.
+- **Bug Fix:** Hiding `failed to map volume block` log lines since they are not real errors.
+
+## Previous Versions
+
 ### 3.10.2 - November 17th, 2026
 
 {{< hint warning >}}
@@ -28,8 +54,6 @@ ARM/Silicon specific issues:
 - **NOTE: Addons upgrade is not required.**
 - **Bug Fix:** Anka create would crash when using Anka Develop license.
 - **Bug Fix:** `anka --machine-readable create` didn't show the json output with progress.
-
-## Previous Versions
 
 ### 3.10.1 - November 16th, 2026
 
@@ -69,7 +93,7 @@ ARM/Silicon specific issues:
 - **Bug Fix:** Anka CLI labels adding `)` to end of string.
 - **Bug Fix:** Bridged VLAN return traffic now reaches the guest when the host interface removes the 802.1Q tag in hardware.
 - **Bug Fix:** `anka export` failed for every local VM with `config export failed: No such file or directory`.
-- **Improvement:** [The CLI uses the macOS system proxy, including PAC.]({{< relref "whats-new/anka-3.10.0/index.md#system-proxy-and-pac-support" >}}) This applies to registry HTTP, installer and tools-feed downloads during `anka create`, and `anka license show -k`.
+- **Improvement:** [The CLI uses the macOS system proxy, including PAC, and `http_proxy`, `https_proxy`, and `no_proxy`.]({{< relref "anka-virtualization-cli/getting-started/understanding-vm-networking.md#proxy-for-cli-requests" >}}) This applies to registry HTTP, installer and tools-feed downloads during `anka create`, and `anka license show -k`.
 - **Improvement:** Add support for counting Super cores in the core count.
 - **Deprecation:** `add disk` command is set for removal in future releases.
 - **Bug Fix:** During anka push, the Registry may temporarily block while writing uploaded data to storage, especially when using NFS. When the Anka CLI request times out, the Registry should stop processing the abandoned upload as soon as the current storage operation unblocks.

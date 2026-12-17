@@ -1,4 +1,4 @@
 ```shell
-> anka show 15.6.1 port --help
+> anka show 26.6.2 port --help
 
 ```

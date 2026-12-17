@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 delete port --help
+> anka modify 26.6.2 delete port --help
 usage: port-forwarding,port [options] [rule...]
 
    Remove port forwarding rule

@@ -1,5 +1,5 @@
 ```shell
-> anka modify 15.6.1 disk --help
+> anka modify 26.6.2 disk --help
 usage: disk [options]
 
    Modify hard drive settings
