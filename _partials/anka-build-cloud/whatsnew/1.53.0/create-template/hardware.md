@@ -1,0 +1,1 @@
+vCPU, RAM (MB), and disk size fill from the node defaults. Clear a field to use Anka's default for that setting. vCPU must be a whole number of 3 or more. RAM must be a whole number of 1 or more, in MB. Disk size is a whole number with an optional `T`, `G`, `M`, or `K` suffix, such as `128G`.

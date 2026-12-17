@@ -1,0 +1,1 @@
+Each rule has a name, a guest port, a host port, and an optional host IP. A blank name uses `ssh`. A blank guest port uses `22`. A blank host port lets Anka assign one from 10000. See [Port forwarding from guest to host]({{< relref "anka-virtualization-cli/getting-started/modifying-your-vm.md#port-forwarding-from-guest-to-host" >}}).

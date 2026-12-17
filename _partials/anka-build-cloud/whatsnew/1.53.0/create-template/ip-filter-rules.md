@@ -1,0 +1,1 @@
+Enter one rule per line. Each line must start with `block` or `pass`. The first match decides the packet, and the rules are stored in the template. An empty field leaves filtering off. The text can be up to 16384 bytes. See [IP Filtering Rules]({{< relref "anka-virtualization-cli/advanced-security-features.md#ip-filtering-rules" >}}).

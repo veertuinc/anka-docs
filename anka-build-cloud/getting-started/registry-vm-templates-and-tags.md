@@ -7,7 +7,45 @@ weight: 4
 
 {{< include file="_partials/anka-build-cloud/vm-templates.md" >}}
 
-{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template.md" >}}
+### Create a template from the Controller {#create-template}
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/create-a-template-from-the-controller.md" >}}
+
+#### Node
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/node.md" >}}
+
+#### macOS
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/macos.md" >}}
+
+#### Template
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/template.md" >}}
+
+#### Hardware
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/hardware.md" >}}
+
+#### Guest account
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/guest-account.md" >}}
+
+#### Network
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/network.md" >}}
+
+#### Port forwarding
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/port-forwarding.md" >}}
+
+#### IP filter rules
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/ip-filter-rules.md" >}}
+
+#### Recent creations
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template/recent-creations.md" >}}
 
 ## Build templates from thin tags
 

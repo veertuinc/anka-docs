@@ -1552,7 +1552,73 @@ curl "http://anka.controller/api/v1/image?id=cc55f7dd-5280-4120-461c-9b0ef9b4013
 
 ---
 
-{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api.md" >}}
+### Create a template API {#create-template-api}
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/create-a-template-api.md" >}}
+
+#### Start a create
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/start-a-create.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/start-a-create-example.md" >}}
+
+#### Get a create job
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/get-a-create-job.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/get-a-create-job-example.md" >}}
+
+#### List create jobs
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/list-create-jobs.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/list-create-jobs-example.md" >}}
+
+#### Cancel a create
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/cancel-a-create.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/cancel-a-create-example.md" >}}
+
+#### Delete a create job
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/delete-a-create-job.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/delete-a-create-job-example.md" >}}
+
+#### List macOS versions
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/list-macos-versions.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/list-macos-versions-example.md" >}}
+
+#### Download the debug log
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/download-the-debug-log.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/download-the-debug-log-example.md" >}}
+
+#### Download a screenshot
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/download-a-screenshot.md" >}}
+
+##### Example
+
+{{< include file="_partials/anka-build-cloud/whatsnew/1.53.0/create-template-api/download-a-screenshot-example.md" >}}
 
 ---
 
