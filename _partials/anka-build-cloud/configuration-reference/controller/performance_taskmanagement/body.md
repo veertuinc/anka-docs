@@ -17,5 +17,6 @@
 | ANKA_REQUEST_TIMEOUT | (duration) | set http request timeout) | 15s |
 | ANKA_RESERVE_TASK_TIMEOUT | (duration) | Seconds queue clients wait to reserve a task if queue is empty) | 10s |
 | ANKA_SCHEDULER_INTERVAL | (duration) | The interval for checking scheduled tasks) | 30m0s |
+| ANKA_STALE_NODE_UPGRADE_REQUEST_TIMEOUT | (duration) | How long a pending node upgrade request must age before a forced upgrade can replace it; 0 allows immediate replacement) | 30m0s |
 | ANKA_TLS_HANDSHAKE_TIMEOUT | (duration) | set tls handshake timeout) | 5s |
 | ANKA_UNKNOWN_VM_THRESHOLD | (int) | Number of reports allowed for an unknown VM before terminating it) | 30 |
