@@ -2,7 +2,7 @@
 date: 2026-08-25T00:00:00-00:00
 title: "Use Cases"
 linkTitle: "Use Cases"
-weight: 7
+weight: 8
 description: >
   macOS CI with Anka Use Cases
 ---

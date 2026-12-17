@@ -1,6 +1,6 @@
 ---
 title: "Anka Build Cloud"
-weight: 4
+weight: 5
 description: >-
   Self-hosted orchestration software you install on your own infrastructure to
   manage Anka VM templates and tags, run macOS VMs for CI/CD, and operate the

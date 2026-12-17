@@ -1,7 +1,7 @@
 ---
 title: "Templates and Registries"
 linkTitle: "Templates and Registries"
-weight: 3
+weight: 4
 description: >
   Store and share Anka VM templates in the Anka Registry, in your own OCI registry, or in both
 ---

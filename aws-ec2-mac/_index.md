@@ -1,7 +1,7 @@
 ---
 title: "Anka on AWS EC2 Macs"
 linkTitle: "Anka on AWS EC2 Macs"
-weight: 5
+weight: 6
 date: 2017-01-20
 description: >
   Up and running fast, with Anka and Amazon (AWS) EC2 Macs

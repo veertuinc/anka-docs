@@ -1,6 +1,6 @@
 ---
 title: "Anka Virtualization CLI"
-weight: 3
+weight: 4
 description: >-
   Install and use the Anka Virtualization CLI to create, run, and manage
   macOS VMs on Apple Silicon and Intel Macs.

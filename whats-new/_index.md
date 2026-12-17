@@ -1,7 +1,7 @@
 ---
 title: "What's New"
 type: "blog"
-weight: 2
+weight: 3
 menu:
   main:
     weight: 1
